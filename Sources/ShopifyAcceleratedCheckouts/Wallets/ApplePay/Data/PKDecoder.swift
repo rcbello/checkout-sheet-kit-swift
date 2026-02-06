@@ -72,6 +72,9 @@ class PKDecoder {
         // Map accepted card brands from Shopify to PKPaymentNetwork
         let acceptedCardBrands = configuration.shopSettings.paymentSettings.acceptedCardBrands
         paymentRequest.supportedNetworks = CardBrandMapper.mapToPKPaymentNetworks(acceptedCardBrands)
+        if paymentRequest.supportedNetworks.isEmpty {
+           paymentRequest.supportedNetworks = [.masterCard, .amex, .visa]
+        }
 
         paymentRequest.countryCode = configuration.shopSettings.paymentSettings.countryCode
         paymentRequest.currencyCode = currencyCode
