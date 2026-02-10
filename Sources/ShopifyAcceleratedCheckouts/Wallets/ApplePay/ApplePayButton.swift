@@ -131,14 +131,12 @@ struct Internal_ApplePayButton: View {
         self.cornerRadius = cornerRadius
         self.payWithApplePayButtonStyle = payWithApplePayButtonStyle
         
-        Task { @MainActor [controller] in
-            controller.onCheckoutComplete = eventHandlers.checkoutDidComplete
-            controller.onCheckoutFail = eventHandlers.checkoutDidFail
-            controller.onCheckoutCancel = eventHandlers.checkoutDidCancel
-            controller.onShouldRecoverFromError = eventHandlers.shouldRecoverFromError
-            controller.onCheckoutClickLink = eventHandlers.checkoutDidClickLink
-            controller.onCheckoutWebPixelEvent = eventHandlers.checkoutDidEmitWebPixelEvent
-        }
+        controller.onCheckoutComplete = eventHandlers.checkoutDidComplete
+        controller.onCheckoutFail = eventHandlers.checkoutDidFail
+        controller.onCheckoutCancel = eventHandlers.checkoutDidCancel
+        controller.onShouldRecoverFromError = eventHandlers.shouldRecoverFromError
+        controller.onCheckoutClickLink = eventHandlers.checkoutDidClickLink
+        controller.onCheckoutWebPixelEvent = eventHandlers.checkoutDidEmitWebPixelEvent
     }
 
     @ViewBuilder

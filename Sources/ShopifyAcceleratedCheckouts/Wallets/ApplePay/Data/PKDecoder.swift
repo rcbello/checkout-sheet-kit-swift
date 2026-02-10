@@ -34,7 +34,7 @@ extension PKPaymentRequestShippingContactUpdate: PKPaymentRequestUpdatable {}
 extension PKPaymentRequestPaymentMethodUpdate: PKPaymentRequestUpdatable {}
 extension PKPaymentAuthorizationResult: PKPaymentRequestUpdatable {}
 extension PKPaymentRequestShippingMethodUpdate: PKPaymentRequestUpdatable {
-    // Mocking conformance to enable reuse of `setErrorStatus` - this code is never run/accessed
+    /// Mocking conformance to enable reuse of `setErrorStatus` - this code is never run/accessed
     var errors: [any Error]! {
         get { [] }
         // swiftlint:disable:next unused_setter_value
@@ -72,6 +72,9 @@ class PKDecoder {
         // Map accepted card brands from Shopify to PKPaymentNetwork
         let acceptedCardBrands = configuration.shopSettings.paymentSettings.acceptedCardBrands
         paymentRequest.supportedNetworks = CardBrandMapper.mapToPKPaymentNetworks(acceptedCardBrands)
+        if paymentRequest.supportedNetworks.isEmpty {
+           paymentRequest.supportedNetworks = [.masterCard, .amex, .visa]
+        }
 
         paymentRequest.countryCode = configuration.shopSettings.paymentSettings.countryCode
         paymentRequest.currencyCode = currencyCode
